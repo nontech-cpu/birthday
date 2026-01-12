@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For Kavi ❤️</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card fade-in">
+    <p class="intro">Hey Kavi ❤️</p>
+
+    <h1>Happy Birthday</h1>
+
+    <!-- Buttons -->
+    <div class="controls">
+        <button id="musicBtn" onclick="toggleMusic()">▶ Play Audio</button>
+        <button id="giftBtn" onclick="openGift()">🎁 Open Gift</button>
+    </div>
+
+    <!-- Typing Text -->
+    <p id="letter" class="letter"></p>
+
+    <p class="footer">18 January 🎂</p>
+</div>
+
+<!-- Audio -->
+<audio id="bgMusic">
+    <source src="{{ url_for('static', filename='music.mp3') }}" type="audio/mpeg">
+</audio>
+
+<!-- Gift Modal -->
+<div id="giftModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeGift()">×</span>
+        <img src="{{ url_for('static', filename='photos/photo1.jpg') }}" alt="Gift Image">
+    </div>
+</div>
+
+<script>
+/* ================== TYPING ================== */
+const text = `
+Each time I look at you, my heart leaps for joy.
+
+Whatever pressure I feel in my heart dissolves into nothingness
+when you hold my hand. I have never trusted anyone like I trust you,
+and I know that you are completely worth it.
+
+You inspire me to be better, to dream and to live.
+I sometimes cry because I feel I have done nothing to deserve you.
+
+You are kind. You are lovely.
+You are more than mere words can describe.
+
+When I tell you that you mean the world to me, believe me,
+because it's true.
+
+You make me happy.
+
+— Nirav ❤️
+`;
+
+let index = 0;
+const speed = 30;
+let typingPaused = false;
+
+function typeWriter() {
+    if (index < text.length && !typingPaused) {
+        document.getElementById("letter").innerHTML +=
+            text.charAt(index) === "\n" ? "<br>" : text.charAt(index);
+        index++;
+    }
+    setTimeout(typeWriter, speed);
+}
+window.onload = typeWriter;
+
+/* ================== AUDIO ================== */
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+        musicBtn.innerText = "⏸ Pause Audio";
+    } else {
+        music.pause();
+        musicBtn.innerText = "▶ Play Audio";
+    }
+}
+
+/* ================== HEARTS ================== */
+let heartInterval = null;
+
+function startHeartsOnce() {
+    if (heartInterval !== null) return; // already started
+
+    heartInterval = setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 350);
+}
+
+/* ================== GIFT MODAL ================== */
+const modal = document.getElementById("giftModal");
+
+function openGift() {
+    modal.style.display = "flex";
+    typingPaused = true;
+    startHeartsOnce(); // hearts START here and never stop
+}
+
+function closeGift() {
+    modal.style.display = "none";
+    typingPaused = false;
+}
+</script>
+
+</body>
+</html>
